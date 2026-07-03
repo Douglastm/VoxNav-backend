@@ -1,0 +1,1 @@
+-- Initial Flyway migration placeholder for VoxNav API foundation.

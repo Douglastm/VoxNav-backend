@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/voxnav}
+    username: ${DB_USERNAME:voxnav}
+    password: ${DB_PASSWORD:voxnav}
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    com.douglas.voxnav: INFO

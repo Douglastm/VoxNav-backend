@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: voxnav-postgres
+    environment:
+      POSTGRES_DB: voxnav
+      POSTGRES_USER: voxnav
+      POSTGRES_PASSWORD: voxnav
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voxnav -d voxnav"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voxnav-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/voxnav
+      DB_USERNAME: voxnav
+      DB_PASSWORD: voxnav
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:

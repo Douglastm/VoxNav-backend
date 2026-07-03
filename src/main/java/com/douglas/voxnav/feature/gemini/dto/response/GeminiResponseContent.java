@@ -1,0 +1,13 @@
+package com.douglas.voxnav.feature.gemini.dto.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.util.List;
+import lombok.Builder;
+
+@Builder
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record GeminiResponseContent(
+        String role,
+        List<GeminiResponsePart> parts
+) {
+}
